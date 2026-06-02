@@ -3,8 +3,10 @@
     require_once("PessoaDAO.php");
 
     $dao = new PessoaDAO();
-    $lista = $dao->readAll();
+    $pessoa = $dao->read(1);
 
-    foreach ($lista as $pessoa) {
-        echo $pessoa . "\n"; // usa
+    if ($pessoa) {
+        echo $pessoa->getNome() . "\n"; // Usa os métodos da classe Pessoa
+    } else {
+        echo "Pessoa não encontrada.\n";
     }

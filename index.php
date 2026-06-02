@@ -2,14 +2,22 @@
     require_once("Pessoa.php");
     require_once("PessoaDAO.php");
 
-    $p = new Pessoa("Ana", "123.456.789-00", "ana@example.com", 28);
-    
-    $inserePessoa = new PessoaDAO();
-    $inserePessoa->create($p);
-
     $dao = new PessoaDAO();
-    $lista = $dao->readAll();
+    $pessoa = $dao->read(3);
 
-    foreach ($lista as $pessoa) {
-        echo $pessoa . "\n"; // usa
+    if ($pessoa) {
+        echo "Nome atual: " . $pessoa->getNome() . "\n"; 
+        
+        $pessoa->setNome("Mariana Costa");
+        $atualizarPessoa = $dao->update($pessoa);
+
+        if ($atualizarPessoa) {
+            echo "Pessoa atualizada com sucesso!\n";
+            echo "Nome novo: " . $pessoa->getNome() . "\n";
+        } else {
+            echo "Erro ao atualizar os dados no banco de dados.\n";
+        }
+
+    } else {
+        echo "Pessoa não encontrada para edição.\n";
     }
